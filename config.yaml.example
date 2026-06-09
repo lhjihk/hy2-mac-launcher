@@ -1,0 +1,57 @@
+# ============================================================
+# HY2 客户端配置示例
+# 使用前请复制为 config.yaml 并填入你自己的服务器信息
+# cp config.yaml.example config.yaml
+# ============================================================
+
+# 服务器地址（IP:端口）
+# 替换为你自建 Hysteria2 服务端的真实地址
+server: YOUR_SERVER_IP:YOUR_SERVER_PORT
+
+# 鉴权密码（与服务端 auth 配置一致）
+auth: YOUR_AUTH_PASSWORD
+
+# TLS 设置：自签证书必须 insecure: true
+tls:
+  sni: www.bing.com
+  insecure: true
+
+# Salamander 混淆（与服务端 obfs 配置一致）
+obfs:
+  type: salamander
+  salamander:
+    password: YOUR_OBFS_PASSWORD
+
+# 带宽（按你家宽估算，HY2 自适应不会跑超）
+bandwidth:
+  up: 50 mbps
+  down: 100 mbps
+
+# ============================================================
+# QUIC 心跳保活（防 NAT 老化导致连接静默断线）
+# 每 5 秒发心跳包，60 秒无响应才认定断线
+# 手机热点环境下尤其重要，不要删
+# ============================================================
+quic:
+  initStreamReceiveWindow: 8388608
+  maxStreamReceiveWindow: 8388608
+  initConnReceiveWindow: 20971520
+  maxConnReceiveWindow: 20971520
+  maxIdleTimeout: 60s
+  keepAlivePeriod: 5s
+  disablePathMTUDiscovery: false
+
+# 自动重连
+fastOpen: true
+lazy: false
+
+# ============================================================
+# 本地代理监听端口
+# 默认 SOCKS5=1082, HTTP=8002
+# 如果与其他客户端冲突可改, 但要同步改 hy2-开.command 和 hy2-关.command
+# ============================================================
+socks5:
+  listen: 127.0.0.1:1082
+
+http:
+  listen: 127.0.0.1:8002

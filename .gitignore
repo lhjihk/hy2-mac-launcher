@@ -1,0 +1,16 @@
+# 真实配置（含密码，绝对不能上传）
+config.yaml
+
+# Hysteria 二进制（17MB 大文件，用户自己下载官方版本）
+hysteria
+
+# 运行时文件
+*.log
+*.pid
+
+# macOS 系统文件
+.DS_Store
+
+# 备份文件
+*.bak
+*~
